@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* EduPlus Design System */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 262 83% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 262 83% 58%;
+
+    --radius: 0.75rem;
+
+    /* EduPlus Custom Colors */
+    --edu-purple: 262 83% 58%;
+    --edu-purple-light: 262 83% 95%;
+    --edu-purple-dark: 262 83% 45%;
+    
+    --edu-orange: 25 95% 53%;
+    --edu-orange-light: 25 95% 90%;
+    
+    --edu-teal: 168 76% 42%;
+    --edu-teal-light: 168 76% 90%;
+    
+    --edu-yellow: 45 93% 47%;
+    --edu-yellow-light: 45 93% 90%;
+    
+    --edu-green: 142 71% 45%;
+    --edu-green-light: 142 71% 90%;
+    
+    --edu-navy: 222 47% 20%;
+    --edu-navy-dark: 222 47% 11%;
+    
+    --edu-gray-bg: 216 33% 97%;
+    --edu-gray-card: 220 20% 97%;
+    --edu-blue-gray: 210 29% 90%;
+
+    --edu-primary: #A78BFA;
+    --edu-button: #1A365D;
+    --edu-text-primary: #A78BFA;
+    
+    /* Gradients */
+    --gradient-yellow: linear-gradient(135deg, hsl(45 93% 80%) 0%, hsl(45 93% 60%) 100%);
+    --gradient-green: linear-gradient(135deg, hsl(142 71% 80%) 0%, hsl(142 71% 55%) 100%);
+    --gradient-orange: linear-gradient(135deg, hsl(25 95% 80%) 0%, hsl(25 95% 60%) 100%);
+    --gradient-purple: linear-gradient(135deg, hsl(262 83% 75%) 0%, hsl(262 83% 58%) 100%);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 262 83% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 262 83% 58%;
+  }
+
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 262 83% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 262 83% 65%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 262 83% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply py-16 md:py-20 lg:py-24;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .text-gradient-purple {
+    @apply bg-gradient-to-r from-edu-purple to-edu-purple-dark bg-clip-text text-transparent;
+  }
+
+  .card-shadow {
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.08);
+  }
+
+  .card-shadow-lg {
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.12);
+  }
+
+  .image-shadow {
+    box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.15);
+  }
+
+  .pricing-gradient-basic {
+    background: linear-gradient(135deg, hsl(45 93% 85%) 0%, hsl(45 93% 65%) 100%);
+  }
+
+  .pricing-gradient-premium {
+    background: linear-gradient(135deg, hsl(142 71% 85%) 0%, hsl(142 71% 60%) 100%);
+  }
+
+  .pricing-gradient-pro {
+    background: linear-gradient(135deg, hsl(25 95% 85%) 0%, hsl(25 95% 65%) 100%);
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
